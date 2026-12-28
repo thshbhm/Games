@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Time</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F2E8D5;
+  color: #5B1725;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+
+h1 {
+  margin-top: 60px;
+}
+
+#game {
+  max-width: 500px;
+  height: 300px;
+  margin: 40px auto 20px;
+  border-radius: 20px;
+  background: #5B1725;
+  color: #F2E8D5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+button {
+  background: #5B1725;
+  color: #F2E8D5;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#result {
+  font-size: 22px;
+  margin-top: 25px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Reaction Time</h1>
+<p>Test how fast your reflexes are!</p>
+
+<div id="game">Press Start to Play</div>
+
+<button onclick="startGame()">Start / Restart</button>
+
+<div id="result"></div>
+
+<script>
+let startTime;
+let timeout;
+let waiting = false;
+let ready = false;
+
+const game = document.getElementById("game");
+const result = document.getElementById("result");
+
+function startGame() {
+  clearTimeout(timeout);
+
+  waiting = true;
+  ready = false;
+
+  result.textContent = "";
+  game.style.background = "#5B1725";
+  game.textContent = "Wait for GREEN...";
+
+  let delay = Math.random() * 3000 + 2000;
+
+  timeout = setTimeout(() => {
+    game.style.background = "#238B45";
+    game.textContent = "CLICK NOW!";
+    startTime = Date.now();
+    ready = true;
+  }, delay);
+}
+
+game.addEventListener("click", () => {
+
+  if (!waiting) return;
+
+  if (!ready) {
+    clearTimeout(timeout);
+    waiting = false;
+
+    game.style.background = "#B52B35";
+    game.textContent = "Too Early!";
+
+    result.textContent =
+      "You clicked too soon. Press Start to try again!";
+    return;
+  }
+
+  let reaction = Date.now() - startTime;
+  let score;
+
+  if (reaction < 200) score = 10;
+  else if (reaction < 250) score = 9;
+  else if (reaction < 300) score = 8;
+  else if (reaction < 350) score = 7;
+  else if (reaction < 400) score = 6;
+  else if (reaction < 450) score = 5;
+  else if (reaction < 500) score = 4;
+  else if (reaction < 550) score = 3;
+  else if (reaction < 600) score = 2;
+  else score = 1;
+
+  result.innerHTML =
+    "Reaction Time: " + reaction + " ms<br><br>" +
+    "Score: " + score + "/10";
+
+  game.textContent = "Well Done!";
+  game.style.background = "#5B1725";
+
+  waiting = false;
+  ready = false;
+});
+</script>
+
+</body>
+</html>
+
